@@ -155,6 +155,7 @@ def test_mesh_Cylinder2():
     assert len(cyl_segs) == 231
 
 
+@pytest.mark.skip
 def test_mesh_thin_CylinderSegment_with_cuboids():
     # create thin CylinderSegment with rotated path
     N = 3

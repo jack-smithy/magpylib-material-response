@@ -24,6 +24,7 @@ def f(x: float, y: float, z: float) -> np.ndarray:
 
         res -= np.nan_to_num((x * y * z * np.atan(y * z / (x * r))), posinf=0, neginf=0)
 
+    print(res)
     return res
 
 
@@ -208,7 +209,7 @@ def init_N_component(
 
     shape = _shape(n)
 
-    ij = np.array([np.fft.fftfreq(n, 1 / n) for n in shape])  # local indices
+    ij = [np.fft.fftfreq(n, 1 / n) for n in shape]  # local indices
     ij = np.meshgrid(*ij, indexing="ij")
 
     x, y, z = (ij[ind] * dx[ind] for ind in perm)
@@ -277,17 +278,21 @@ def h(
 
 
 def main():
-    n = np.array((32, 32, 32))
+    n = np.array((32, 32, 2))
     dx = np.array([1 / ni for ni in n])
 
     N = init_N(n, dx)
+
+    # for row in N:
+    #     for elem in row:
+    #         print(elem)
 
     M = np.zeros((*n, 3))
     M[..., 2] = 1.0
 
     h_d = h(N, M, n)
 
-    print(h_d.shape)
+    print(h_d, h_d.shape)
 
 
 if __name__ == "__main__":

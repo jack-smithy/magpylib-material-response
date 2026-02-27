@@ -67,9 +67,11 @@ features = ["test"]
 scripts.test = "pytest {args}"
 
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
+  "ipykernel>=7.2.0",
   "magpylib_material_response[test]",
+  "pytest>=9.0.2",
 ]
 
 

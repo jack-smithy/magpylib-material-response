@@ -1,0 +1,3 @@
+import magpylib_material_response
+
+print(magpylib_material_response.__version__)
